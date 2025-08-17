@@ -1,0 +1,182 @@
+# Python Basics Assignment Solutions
+# File: python_assignment.py
+
+# ===== Section 1: Variables =====
+print("\n=== Section 1: Variables ===")
+
+# 1.1 Create variables
+name = "Student"
+age = 20
+print(f"My name is {name} and I am {age} years old.")
+
+# 1.2 Swap variables
+x, y = 5, 10
+print(f"Before swap: x = {x}, y = {y}")
+x, y = y, x  # Swap without third variable
+print(f"After swap: x = {x}, y = {y}")
+
+# ===== Section 2: Operators =====
+print("\n=== Section 2: Operators ===")
+
+# 2.1 Basic operations
+num1 = float(input("\nEnter first number: "))
+num2 = float(input("Enter second number: "))
+print(f"Sum: {num1 + num2}")
+print(f"Difference: {num1 - num2}")
+print(f"Product: {num1 * num2}")
+print(f"Quotient: {num1 / num2}")
+
+# 2.2 Even/Odd check
+num = int(input("\nEnter a number to check even/odd: "))
+print("Even" if num % 2 == 0 else "Odd")
+
+# ===== Section 3: Conditions =====
+print("\n=== Section 3: Conditions ===")
+
+# 3.1 Voting eligibility
+user_age = int(input("\nEnter your age: "))
+print("You can vote!" if user_age >= 18 else "You cannot vote yet.")
+
+# 3.2 Number sign check
+number = float(input("\nEnter a number: "))
+if number > 0:
+    print("Positive number")
+elif number < 0:
+    print("Negative number")
+else:
+    print("Zero")
+
+# ===== Section 4: Loops =====
+print("\n=== Section 4: Loops ===")
+
+# 4.1 Print 1-10
+print("\nNumbers 1 to 10:")
+for i in range(1, 11):
+    print(i, end=' ')
+print()
+
+# 4.2 Multiplication table
+n = int(input("\nEnter a number for multiplication table: "))
+for i in range(1, 11):
+    print(f"{n} × {i} = {n*i}")
+
+# 4.3 Sum from 1 to n
+n = int(input("\nEnter n to calculate sum from 1 to n: "))
+total = 0
+for i in range(1, n+1):
+    total += i
+print(f"Sum from 1 to {n} is {total}")
+
+# ===== Section 5: Functions =====
+print("\n=== Section 5: Functions ===")
+
+# 5.1 Greet function
+def greet(name):
+    print(f"Hello, {name}")
+
+greet("Alice")
+
+# 5.2 Prime check function
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+num_check = int(input("\nEnter a number to check if prime: "))
+print(f"{num_check} is prime." if is_prime(num_check) else f"{num_check} is not prime.")
+
+# ===== Section 6: Lists =====
+print("\n=== Section 6: Lists ===")
+
+# 6.1 Fruits list
+fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+print("\nSecond fruit:", fruits[1])
+print("Last fruit:", fruits[-1])
+
+# 6.2 Modify list
+fruits.append("fig")
+fruits.pop(0)
+print("Updated fruits list:", fruits)
+
+# 6.3 Max/min in list
+numbers = [5, 2, 9, 1, 7]
+print("\nNumbers list:", numbers)
+print("Maximum:", max(numbers))
+print("Minimum:", min(numbers))
+
+# ===== Section 7: Dictionary =====
+print("\n=== Section 7: Dictionary ===")
+
+# 7.1 Personal dictionary
+person = {
+    "name": "John",
+    "age": 25,
+    "city": "New York"
+}
+print("\nPerson dictionary:", person)
+
+# 7.2 Add new key
+person["country"] = "USA"
+print("Updated dictionary:", person)
+
+# 7.3 Character frequency
+text = input("\nEnter a string to count character frequency: ")
+freq = {}
+for char in text:
+    freq[char] = freq.get(char, 0) + 1
+print("Character frequency:", freq)
+
+# ===== Section 8: Set =====
+print("\n=== Section 8: Set ===")
+
+# 8.1 Set operations
+set1 = {1, 2, 3, 4, 5}
+set2 = {4, 5, 6, 7, 8}
+print("\nSet 1:", set1)
+print("Set 2:", set2)
+print("Union:", set1.union(set2))
+print("Intersection:", set1.intersection(set2))
+print("Difference (set1 - set2):", set1.difference(set2))
+
+# 8.2 Remove duplicates
+numbers_with_duplicates = [1, 2, 2, 3, 4, 4, 5]
+unique_numbers = list(set(numbers_with_duplicates))
+print("\nOriginal list with duplicates:", numbers_with_duplicates)
+print("List with duplicates removed:", unique_numbers)
+
+# ===== Section 9: Tuples =====
+print("\n=== Section 9: Tuples ===")
+
+# 9.1 Basic tuple
+numbers_tuple = (10, 20, 30, 40, 50)
+print("\nTuple:", numbers_tuple)
+print("First element:", numbers_tuple[0])
+print("Last element:", numbers_tuple[-1])
+
+# 9.2 Element check
+element = int(input("\nEnter a number to check in tuple: "))
+print(f"{element} is in the tuple." if element in numbers_tuple else f"{element} is not in the tuple.")
+
+# ===== Section 10: Exception Handling =====
+print("\n=== Section 10: Exception Handling ===")
+
+# 10.1 Division with error handling
+try:
+    numerator = float(input("\nEnter numerator: "))
+    denominator = float(input("Enter denominator: "))
+    result = numerator / denominator
+    print(f"Result: {result}")
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero!")
+
+# 10.2 Input validation
+try:
+    user_input = int(input("\nEnter a number: "))
+    print(f"You entered: {user_input}")
+except ValueError:
+    print("Error: Please enter a valid number!")
+
+print("\n=== Assignment Complete ===")
